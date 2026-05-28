@@ -8,7 +8,11 @@ import Footer from './sections/Footer';
 
 function App() {
   return (
-    <div className="min-h-screen bg-credBlack text-white">
+    <div className="min-h-screen bg-credBlack text-white relative">
+      
+      {/* 🚀 THE SCROLL ANCHOR: Invisible target sitting at the very top */}
+      <div id="scroll-anchor" className="absolute top-0 left-0 w-full h-20 pointer-events-none" />
+
       <Navbar />
       <Hero />
       <About />

@@ -5,15 +5,29 @@ const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
+    // 1. Create the observer
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        // If the anchor is NOT intersecting (visible) on the screen, 
+        // it means we scrolled down past it. Turn on the frosted glass!
+        setScrolled(!entry.isIntersecting);
+      },
+      { 
+        root: null, // Watches the whole browser viewport
+        threshold: 0 // Triggers the exact pixel the anchor leaves the screen
       }
+    );
+
+    // 2. Tell the observer to watch our specific anchor
+    const anchor = document.getElementById('scroll-anchor');
+    if (anchor) {
+      observer.observe(anchor);
+    }
+
+    // 3. Cleanup function to stop watching if the component is removed
+    return () => {
+      if (anchor) observer.unobserve(anchor);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
@@ -29,12 +43,10 @@ const Navbar = () => {
     >
       <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
         
-        
         <div className="text-2xl font-black tracking-tighter text-white cursor-pointer hover:scale-105 transition-transform">
           CRED
         </div>
 
-        
         <div className="hidden md:flex gap-8 text-sm font-bold text-gray-300">
           <a href="#score" className="hover:text-credNeon transition-colors duration-300">credit score check</a>
           <a href="#pay" className="hover:text-credNeon transition-colors duration-300">CRED pay</a>
