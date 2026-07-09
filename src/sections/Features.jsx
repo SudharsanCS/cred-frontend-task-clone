@@ -150,7 +150,7 @@ const Features = () => {
                 </div>
 
                 {/* Bottom decorative NeoPOP border */}
-                <div className="w-full h-2 bg-credNeon mt-10 -mx-10 w-[calc(100%+80px)]" />
+                <div className = "w-full h-2 bg-credNeon mt-10 -mx-10 w-[calc(100%+80px)]" />
               </motion.div>
 
             </div>
